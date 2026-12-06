@@ -11,7 +11,7 @@
   src:url("ADAM-Bold.woff2") format("woff2"),url("ADAM-Bold.otf") format("opentype"),url("ADAM-Bold.ttf") format("truetype")}
 
 :root{
-  --navy:#142343;--deep:#0c1730;--gold:#c69a35;--gold-2:#dfbd65;--pale:#f1d994;
+  --navy:#142343;--deep:#0c1730;--gold:#c69a35;--gold-2:#dfbd65;--gold-dark:#9a7419;--pale:#f1d994;
   --ivory:#f7f3ea;--green:#55765a;--ink:#283244;--muted:#667085;--line:#e7e8eb;
   --max:1160px;--radius:20px;
   --display:"ADAM","ADAM.CG PRO",Arial,sans-serif;
@@ -31,22 +31,25 @@ p{margin:0}
 
 /* ---------- ADAM typography ---------- */
 h1,h2,h3,.eyebrow,.num,.pillar-num,.footcol h3,.fallback{font-family:var(--display)}
-h1{font-weight:700}                              /* Bold – hero title */
-h2{font-weight:700}                              /* Bold – section headings */
+h1,h2{font-weight:700}                           /* Bold – titles & section headings */
 h3,.footcol h3,.fallback{font-weight:500}        /* Medium – card & step titles */
-.eyebrow,.num,.pillar-num{font-weight:300}       /* Light – small labels */
+.eyebrow,.num,.pillar-num{font-weight:700}       /* Bold – small labels (readable) */
 h1,h2,h3{margin:0;line-height:1.18;letter-spacing:.03em}
 h1{font-size:clamp(2.3rem,5.4vw,4.4rem)}
 h2{font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--navy)}
 h3{font-size:1.15rem;color:var(--navy);letter-spacing:.04em}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase}
-.eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+
+/* Small gold labels: About Arambh, Our initiatives, Initiative 01 ... */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-dark);font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.3}
+.eyebrow:before{content:"";width:28px;height:2px;background:currentColor;flex:none}
+/* On dark backgrounds the labels stay pale gold */
+.hero .eyebrow,.navy .eyebrow,.joinbox .eyebrow{color:var(--pale)}
 
 .intro{max-width:740px;margin-bottom:44px}
 .intro .eyebrow{margin-bottom:16px}
 .intro p{margin-top:16px;color:var(--muted);font-size:1.05rem}
 .center{text-align:center;margin-inline:auto}
-.center .eyebrow:after{content:"";width:26px;height:2px;background:currentColor}
+.center .eyebrow:after{content:"";width:28px;height:2px;background:currentColor;flex:none}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;font-size:.93rem;border:0;cursor:pointer;font-family:var(--body);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
@@ -79,7 +82,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 .hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#081227f5 0%,#081227cc 50%,#08122740 100%),url('hero-india.png') center/cover no-repeat}
 .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #f1d99430;border-radius:50%;right:-160px;top:-180px;box-shadow:0 0 0 40px #f1d99409,0 0 0 84px #f1d99406}
 .hero-content{position:relative;z-index:1;max-width:780px;padding:110px 0 150px}
-.hero .eyebrow{color:var(--pale);margin-bottom:24px}
+.hero .eyebrow{margin-bottom:24px}
 .hero h1 span{color:var(--pale)}
 .hero-copy{max-width:640px;margin-top:26px;color:#ffffffdb;font-size:1.13rem}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
@@ -91,7 +94,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 .pillar{padding:30px 28px;border-right:1px solid var(--line);transition:background .2s;display:block}
 .pillar:last-child{border-right:0}
 .pillar:hover{background:var(--ivory)}
-.pillar-num{color:var(--gold);font-size:.9rem;letter-spacing:.16em}
+.pillar-num{color:var(--gold-dark);font-size:1rem;letter-spacing:.16em}
 .pillar h3{margin-top:10px}
 .pillar p{color:var(--muted);font-size:.9rem;margin-top:8px}
 .pillar .go{display:inline-block;margin-top:12px;font-weight:700;font-size:.85rem;color:var(--navy)}
@@ -138,7 +141,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
 .step{padding:26px 22px;border:1px solid #ffffff26;border-radius:16px;background:#ffffff08;transition:background .2s,transform .2s,border-color .2s}
 .step:hover{background:#ffffff12;transform:translateY(-4px);border-color:#f1d99460}
-.num{color:var(--pale);font-size:.88rem;letter-spacing:.14em}
+.num{color:var(--pale);font-size:.9rem;letter-spacing:.14em}
 .step h3{color:#fff;margin-top:14px;font-size:1.05rem}
 .step p{color:#ffffffb5;font-size:.9rem;margin-top:9px}
 
@@ -155,7 +158,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 .joinbox{padding:clamp(34px,6vw,64px);border-radius:24px;color:#fff;background:linear-gradient(110deg,#142343f7,#142343c4),url('community-development.png') center/cover,var(--navy);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .joinbox h2{color:#fff;max-width:640px}
 .joinbox p{color:#ffffffc4;margin-top:14px;max-width:640px}
-.joinbox .eyebrow{color:var(--pale);margin-bottom:14px}
+.joinbox .eyebrow{margin-bottom:14px}
 
 /* ---------- Contact ---------- */
 .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
@@ -178,8 +181,9 @@ form .btn{grid-column:1/-1;justify-self:start}
 /* ---------- Footer ---------- */
 footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 .footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
-.footlogo{display:inline-block;background:#fff;padding:10px 14px;border-radius:12px}
-.footlogo img{width:140px;max-height:60px;object-fit:contain;object-position:left}
+.footlogo{display:inline-block}
+.footlogo img{width:170px;max-height:80px;object-fit:contain;object-position:left center}
+.footlogo .fallback{color:var(--pale)}
 .footbrand p{max-width:320px;color:#ffffffa8;margin-top:18px;font-size:.9rem}
 .footcol h3{font-size:.95rem;color:var(--pale);margin-bottom:16px;letter-spacing:.08em}
 .footcol a{display:block;color:#ffffffb0;font-size:.88rem;margin:9px 0;transition:color .2s}
@@ -227,6 +231,7 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 @media(max-width:520px){
   .checks,.mv,.sectors,.steps,.footgrid,form{grid-template-columns:1fr}
   .hero h1{font-size:2.2rem}
+  .eyebrow{font-size:.84rem;letter-spacing:.12em}
   .actions .btn,form .btn{width:100%}
   .bottom{flex-direction:column}
 }
