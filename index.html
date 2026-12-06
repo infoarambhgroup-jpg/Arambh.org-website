@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#142343">
 <meta property="og:title" content="Arambh | Building Possibilities. Empowering Lives.">
 <meta property="og:description" content="An organisation working towards an educated, empowered, inclusive and sustainable society through education, dairy, farming and rural development.">
-<meta property="og:image" content="hero-india.png">
+<meta property="og:image" content="hero-india.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="arambhlogo.png">
 
@@ -93,7 +93,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 
 /* ---------- Hero ---------- */
 .hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:var(--deep)}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#081227f5 0%,#081227cc 50%,#08122740 100%),url('hero-india.png') center/cover no-repeat}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#081227f5 0%,#081227cc 50%,#08122740 100%),url('hero-india.jpg') center/cover no-repeat}
 .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #f1d99430;border-radius:50%;right:-160px;top:-180px;box-shadow:0 0 0 40px #f1d99409,0 0 0 84px #f1d99406}
 .hero-content{position:relative;z-index:1;max-width:780px;padding:110px 0 150px}
 .hero .eyebrow{color:var(--pale);margin-bottom:24px}
@@ -169,7 +169,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 
 /* ---------- Get involved banner ---------- */
 .join{padding:0 0 96px}
-.joinbox{padding:clamp(34px,6vw,64px);border-radius:24px;color:#fff;background:linear-gradient(110deg,#142343f7,#142343c4),url('community-development.png') center/cover,var(--navy);display:flex;align-items:center;justify-content:space-between;gap:32px}
+.joinbox{padding:clamp(34px,6vw,64px);border-radius:24px;color:#fff;background:linear-gradient(110deg,#142343f7,#142343c4),url('community-development.jpg') center/cover,var(--navy);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .joinbox h2{color:#fff;max-width:640px}
 .joinbox p{color:#ffffffc4;margin-top:14px;max-width:640px}
 .joinbox .eyebrow{color:var(--pale);margin-bottom:14px}
@@ -252,10 +252,82 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
   *,*:before,*:after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Opening intro: glass + sun glow ---------- */
+.splash{display:none}
+.js .splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:#0c1730b8;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  animation:splashOut .8s ease 2.9s forwards}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.js .splash{background:#0c1730f2}}
+body.splash-active{overflow:hidden}
+
+/* Sun glow behind the logo */
+.splash-sun{position:absolute;width:60vmin;height:60vmin;border-radius:50%;
+  background:radial-gradient(circle,#fffaf0 0%,#f1d994 22%,#c69a35aa 45%,#c69a3500 70%);
+  filter:blur(8px);opacity:0;transform:scale(.2);
+  animation:sunRise 1.4s cubic-bezier(.2,.7,.2,1) .1s forwards,sunSpread 1.3s cubic-bezier(.6,0,.2,1) 1.8s forwards}
+
+/* Soft rotating sun rays */
+.splash-rays{position:absolute;width:150vmax;height:150vmax;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#f1d9942e 0deg 4deg,transparent 4deg 14deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);
+  opacity:0;animation:raysIn 1.2s ease .5s forwards,spin 30s linear infinite}
+
+/* Glass card holding the logo */
+.splash-glass{position:relative;z-index:2;overflow:hidden;padding:34px 46px;border-radius:28px;
+  background:linear-gradient(135deg,#ffffffc4,#ffffff80);border:1px solid #ffffffb3;
+  box-shadow:0 24px 70px #0000004d,inset 0 1px 0 #ffffff,0 0 80px #f1d99466;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;transform:scale(.88) translateY(12px);animation:glassIn 1s cubic-bezier(.2,.8,.2,1) .4s forwards}
+.splash-glass img{width:min(220px,55vw);max-height:120px;object-fit:contain}
+.splash-glass .fallback{font-size:2.4rem;color:var(--navy);letter-spacing:.2em}
+/* Light streak sweeping across the glass */
+.splash-glass:after{content:"";position:absolute;top:-50%;left:-70%;width:40%;height:200%;
+  background:linear-gradient(90deg,transparent,#ffffffcc,transparent);transform:rotate(20deg);
+  animation:shine 1.1s ease 1.2s forwards}
+
+.splash-tag{position:absolute;z-index:2;left:0;right:0;bottom:12vh;margin:0;text-align:center;color:#fff;
+  font-family:var(--display);font-weight:300;letter-spacing:.22em;font-size:clamp(.8rem,2.2vw,1rem);
+  text-shadow:0 2px 14px #0008;opacity:0;animation:glassIn .9s ease 1s forwards}
+
+@keyframes sunRise{to{opacity:1;transform:scale(1)}}
+@keyframes sunSpread{from{opacity:1;transform:scale(1)}to{opacity:1;transform:scale(6)}}
+@keyframes raysIn{to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glassIn{to{opacity:1;transform:none}}
+@keyframes shine{to{left:140%}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.js .splash{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<!-- Opening intro: glass + sun glow -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-rays"></div>
+  <div class="splash-sun"></div>
+  <div class="splash-glass">
+    <img src="arambhlogo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="fallback">ARAMBH</span>
+  </div>
+  <p class="splash-tag">Building Possibilities. Empowering Lives.</p>
+</div>
+<script>
+(function(){
+  var splash=document.getElementById('splash');
+  var seen=false;
+  try{seen=sessionStorage.getItem('arambhIntro')==='1'}catch(e){}
+  if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){splash.remove();return}
+  try{sessionStorage.setItem('arambhIntro','1')}catch(e){}
+  document.body.classList.add('splash-active');
+  function done(){if(!splash.isConnected)return;splash.remove();document.body.classList.remove('splash-active')}
+  splash.addEventListener('animationend',function(e){if(e.target===splash&&e.animationName==='splashOut')done()});
+  splash.addEventListener('click',function(){splash.style.animation='splashOut .4s ease forwards'});
+  setTimeout(done,4500);
+})();
+</script>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
@@ -325,7 +397,7 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 <section class="section" id="about">
   <div class="container two-col">
     <div class="photo media reveal">
-      <img src="about-arambh.png" alt="Community members participating in a development initiative" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
+      <img src="about-arambh.jpg" alt="Community members participating in a development initiative" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
       <div class="caption">Building opportunities. Strengthening communities.</div>
     </div>
     <div class="copy reveal">
@@ -359,7 +431,7 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 
       <article class="initiative reveal" id="education">
         <div class="initiative-photo media">
-          <img src="education.png" alt="Children taking part in a learning activity" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
+          <img src="education.jpg" alt="Children learning in a modern classroom" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
           <div class="eyebrow">Initiative 01</div>
@@ -372,7 +444,7 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 
       <article class="initiative reveal" id="dairy">
         <div class="initiative-photo media">
-          <img src="dairy.png" alt="Cattle at an Indian dairy farm" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
+          <img src="dairy.jpg" alt="Cattle at an Indian dairy farm" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
           <div class="eyebrow">Initiative 02</div>
@@ -385,7 +457,7 @@ footer{background:var(--deep);color:#fff;padding:64px 0 26px}
 
       <article class="initiative reveal" id="farming">
         <div class="initiative-photo media">
-          <img src="farming-rural.png" alt="Farmers working in an agricultural field" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
+          <img src="farming-rural.jpg" alt="Farmers working in an agricultural field" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
           <div class="eyebrow">Initiative 03</div>
