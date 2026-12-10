@@ -264,20 +264,20 @@
 
     <form id="contactForm" class="reveal" novalidate>
       <div class="field">
-        <label for="name">Full name</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required>
       </div>
       <div class="field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="320" required>
       </div>
       <div class="field">
-        <label for="phone">Phone number</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+        <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" required>
       </div>
       <div class="field">
         <label for="org">Organisation (optional)</label>
-        <input id="org" name="org" type="text" autocomplete="organization">
+        <input id="org" name="org" type="text" autocomplete="organization" maxlength="200">
       </div>
       <div class="field full">
         <label for="interest">I'm interested in</label>
@@ -291,17 +291,17 @@
         </select>
       </div>
       <div class="field full">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required></textarea>
+        <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" maxlength="5000" required></textarea>
       </div>
 
       <!-- Spam trap: hidden from people, bots fill it in -->
       <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-        <label for="website">Website</label>
-        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        <label for="contact_extra">Leave this empty</label>
+        <input id="contact_extra" name="contact_extra" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <p class="form-note" id="formNote">We'll get back to you as soon as possible.</p>
+      <p class="form-note" id="formNote" role="status" aria-live="polite">We'll get back to you as soon as possible.</p>
       <button class="btn primary" type="submit"><span class="btn-label">Submit Form</span> <span class="arrow">→</span></button>
     </form>
   </div>
@@ -405,6 +405,27 @@
   const note=document.getElementById('formNote');
   const btn=form.querySelector('button[type="submit"]');
   const btnLabel=btn.querySelector('.btn-label');
+  const el={
+    name:document.getElementById('name'),
+    email:document.getElementById('email'),
+    phone:document.getElementById('phone'),
+    org:document.getElementById('org'),
+    interest:document.getElementById('interest'),
+    message:document.getElementById('message'),
+    trap:document.getElementById('contact_extra')
+  };
+
+  function setNote(text,color){note.textContent=text;note.style.color=color||''}
+
+  function markInvalid(input,bad){
+    input.classList.toggle('invalid',bad);
+    input.setAttribute('aria-invalid',bad?'true':'false');
+  }
+
+  // Clear the red border as soon as the person starts fixing a field
+  form.addEventListener('input',e=>{
+    if(e.target.classList&&e.target.classList.contains('invalid')) markInvalid(e.target,false);
+  });
 
   function validPhone(v){
     if(!/^[0-9+\-\s()]+$/.test(v)) return false;
@@ -413,49 +434,65 @@
   }
 
   async function saveEnquiry(data){
-    const res=await fetch(SHEETS_URL,{method:'POST',body:new URLSearchParams(data)});
-    const out=await res.json();
-    if(!out.ok) throw new Error(out.error||'Could not save');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try{
+      const res=await fetch(SHEETS_URL,{method:'POST',body:new URLSearchParams(data),signal:controller.signal});
+      const out=await res.json();
+      if(!out.ok) throw new Error(out.error||'Could not save');
+    }finally{
+      clearTimeout(timer);
+    }
   }
 
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const f=form.elements;
-    if(!f.name.value.trim()||!f.email.value.trim()||!f.message.value.trim()||!f.email.checkValidity()){
-      note.textContent='Please fill in your name, a valid email and a message.';
-      note.style.color='#b42318';
-      return;
-    }
-    if(!validPhone(f.phone.value.trim())){
-      note.textContent='Please enter a valid phone number (10–15 digits).';
-      note.style.color='#b42318';
-      f.phone.focus();
-      return;
-    }
-    if(f.website.value) return; // spam bot filled the hidden field
 
     const data={
-      name:f.name.value.trim(),
-      email:f.email.value.trim(),
-      phone:f.phone.value.trim(),
-      organisation:f.org.value.trim(),
-      interest:f.interest.value,
-      message:f.message.value.trim()
+      name:el.name.value.trim(),
+      email:el.email.value.trim(),
+      phone:el.phone.value.trim(),
+      organisation:el.org.value.trim(),
+      interest:el.interest.value,
+      message:el.message.value.trim()
     };
+
+    const checks=[
+      [el.name,data.name.length>0],
+      [el.email,data.email.length>0&&el.email.checkValidity()],
+      [el.phone,validPhone(data.phone)],
+      [el.message,data.message.length>0]
+    ];
+    let firstBad=null;
+    checks.forEach(([input,ok])=>{
+      markInvalid(input,!ok);
+      if(!ok&&!firstBad) firstBad=input;
+    });
+    if(firstBad){
+      setNote(firstBad===el.phone&&checks.filter(c=>!c[1]).length===1
+        ?'Please enter a valid phone number (10–15 digits).'
+        :'Please fill in the highlighted fields correctly.','#b42318');
+      firstBad.focus();
+      return;
+    }
+
+    // Spam bot filled the hidden field: pretend it worked, save nothing
+    if(el.trap.value){
+      form.reset();
+      setNote('Thank you! Your form has been submitted. We will be in touch soon.','#2e7d32');
+      return;
+    }
 
     btn.disabled=true;
     btnLabel.textContent='Submitting…';
-    note.style.color='';
-    note.textContent='Please wait a moment while we submit your form…';
+    setNote('Please wait a moment while we submit your form…');
     try{
       await saveEnquiry(data);
       form.reset();
-      note.textContent='Thank you! Your form has been submitted. We will be in touch soon.';
-      note.style.color='#2e7d32';
+      setNote('Thank you! Your form has been submitted. We will be in touch soon.','#2e7d32');
     }catch(err){
       console.error(err);
-      note.textContent='Sorry, something went wrong. Please try again or write to info@arambh.org.';
-      note.style.color='#b42318';
+      setNote('Sorry, something went wrong. Please try again or write to info@arambh.org.','#b42318');
     }finally{
       btn.disabled=false;
       btnLabel.textContent='Submit Form';
