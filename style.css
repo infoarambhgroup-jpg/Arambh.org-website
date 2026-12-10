@@ -2,19 +2,20 @@
    ARAMBH – style.css
    ========================================================= */
 
-/* ADAM font – three weights hosted alongside index.html */
+/* ADAM font – three weights hosted alongside index.html
+   (file names are case-sensitive on GitHub Pages) */
 @font-face{font-family:"ADAM";font-weight:300;font-style:normal;font-display:swap;
-  src:url("ADAM-Light.woff2") format("woff2"),url("ADAM-Light.otf") format("opentype"),url("ADAM-Light.ttf") format("truetype")}
+  src:url("Adam-Light.ttf") format("truetype")}
 @font-face{font-family:"ADAM";font-weight:500;font-style:normal;font-display:swap;
-  src:url("ADAM-Medium.woff2") format("woff2"),url("ADAM-Medium.otf") format("opentype"),url("ADAM-Medium.ttf") format("truetype")}
+  src:url("Adam-Medium.ttf") format("truetype")}
 @font-face{font-family:"ADAM";font-weight:700;font-style:normal;font-display:swap;
-  src:url("ADAM-Bold.woff2") format("woff2"),url("ADAM-Bold.otf") format("opentype"),url("ADAM-Bold.ttf") format("truetype")}
+  src:url("Adam-Bold.ttf") format("truetype")}
 
 :root{
   --navy:#142343;--deep:#0c1730;--gold:#c69a35;--gold-2:#dfbd65;--gold-dark:#9a7419;--pale:#f1d994;
   --ivory:#f7f3ea;--green:#55765a;--ink:#283244;--muted:#667085;--line:#e7e8eb;
   --max:1160px;--radius:20px;
-  --display:"ADAM","ADAM.CG PRO",Arial,sans-serif;
+  --display:"ADAM",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -55,6 +56,7 @@ h3{font-size:1.15rem;color:var(--navy);letter-spacing:.04em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;font-size:.93rem;border:0;cursor:pointer;font-family:var(--body);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
 .btn .arrow{transition:transform .2s}
 .btn:hover .arrow{transform:translateX(4px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 .primary{background:var(--gold);color:var(--deep)}
 .primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 10px 24px #c69a3540}
 .outline{border:1px solid #ffffff80;color:#fff}
@@ -168,7 +170,7 @@ header.scrolled{box-shadow:0 8px 30px #1423431a}
 .info-item .symbol{margin:0;width:40px;height:40px;font-size:1rem}
 .info-item small{display:block;color:var(--muted);font-size:.78rem}
 .info-item strong{color:var(--navy);font-size:.95rem}
-form{background:#fff;padding:clamp(26px,4vw,40px);border-radius:var(--radius);box-shadow:0 14px 44px #14234314;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form{position:relative;background:#fff;padding:clamp(26px,4vw,40px);border-radius:var(--radius);box-shadow:0 14px 44px #14234314;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:grid;gap:6px}
 .field.full{grid-column:1/-1}
 label{font-size:.82rem;font-weight:600;color:var(--navy)}
