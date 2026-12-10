@@ -12,10 +12,10 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="arambhlogo.png">
 
-<!-- Fonts: ADAM (headings, hosted locally via style.css) and Inter (body) -->
+<!-- Fonts: ADAM (headings, local via style.css), Inter (body), Noto Sans Kannada & Devanagari (ಕನ್ನಡ / हिन्दी) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
 
 <!-- Website styles -->
 <link rel="stylesheet" href="style.css">
@@ -47,7 +47,7 @@
 })();
 </script>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header id="top">
   <div class="container nav">
@@ -55,15 +55,20 @@
       <img src="arambhlogo.png" alt="Arambh logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
       <span class="fallback">ARAMBH</span>
     </a>
-    <button class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
     <nav class="links" id="menu" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#initiatives">Our Work</a>
-      <a href="#approach">Our Approach</a>
-      <a href="#vision">Wider Vision</a>
-      <a class="cta" href="#contact">Partner With Us</a>
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-i18n="nav.about">About Us</a>
+      <a href="#initiatives" data-i18n="nav.work">Our Work</a>
+      <a href="#approach" data-i18n="nav.approach">Our Approach</a>
+      <a href="#vision" data-i18n="nav.vision">Wider Vision</a>
+      <a class="cta" href="#contact" data-i18n="nav.partner">Partner With Us</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+    <button class="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
   </div>
 </header>
 
@@ -74,14 +79,14 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-content">
-      <div class="eyebrow">A beginning with a bigger purpose</div>
-      <h1>Every Great Change Begins with a <span>New Beginning.</span></h1>
-      <p class="hero-copy">Building Possibilities. Empowering Lives. Arambh works towards an educated, empowered, inclusive and sustainable society through education, dairy, farming and rural development.</p>
+      <div class="eyebrow" data-i18n="hero.eyebrow">A beginning with a bigger purpose</div>
+      <h1 data-i18n="hero.title">Every Great Change Begins with a <span>New Beginning.</span></h1>
+      <p class="hero-copy" data-i18n="hero.copy">Building Possibilities. Empowering Lives. Arambh works towards an educated, empowered, inclusive and sustainable society through education, dairy, farming and rural development.</p>
       <div class="actions">
-        <a class="btn primary" href="#initiatives">Explore Our Initiatives <span class="arrow">→</span></a>
-        <a class="btn outline" href="#about">Discover Arambh</a>
+        <a class="btn primary" href="#initiatives"><span data-i18n="hero.explore">Explore Our Initiatives</span> <span class="arrow">→</span></a>
+        <a class="btn outline" href="#about" data-i18n="hero.discover">Discover Arambh</a>
       </div>
-      <div class="hero-note">ONE ORGANISATION · MULTIPLE INITIATIVES · A SHARED PURPOSE</div>
+      <div class="hero-note" data-i18n="hero.note">ONE ORGANISATION · MULTIPLE INITIATIVES · A SHARED PURPOSE</div>
     </div>
   </div>
 </section>
@@ -92,21 +97,21 @@
     <div class="pillar-grid reveal">
       <a class="pillar" href="#education">
         <div class="pillar-num">01</div>
-        <h3>Education</h3>
-        <p>Literacy, school education, digital learning and skills.</p>
-        <span class="go">Learn more <span>→</span></span>
+        <h3 data-i18n="pillar.edu.title">Education</h3>
+        <p data-i18n="pillar.edu.text">Literacy, school education, digital learning and skills.</p>
+        <span class="go"><span data-i18n="common.learn">Learn more</span> <span>→</span></span>
       </a>
       <a class="pillar" href="#dairy">
         <div class="pillar-num">02</div>
-        <h3>Dairy</h3>
-        <p>Dairy farming, milk production, processing and marketing.</p>
-        <span class="go">Learn more <span>→</span></span>
+        <h3 data-i18n="pillar.dairy.title">Dairy</h3>
+        <p data-i18n="pillar.dairy.text">Dairy farming, milk production, processing and marketing.</p>
+        <span class="go"><span data-i18n="common.learn">Learn more</span> <span>→</span></span>
       </a>
       <a class="pillar" href="#farming">
         <div class="pillar-num">03</div>
-        <h3>Farming &amp; Rural Development</h3>
-        <p>Sustainable agriculture and thriving rural livelihoods.</p>
-        <span class="go">Learn more <span>→</span></span>
+        <h3 data-i18n="farm.title">Farming &amp; Rural Development</h3>
+        <p data-i18n="pillar.farm.text">Sustainable agriculture and thriving rural livelihoods.</p>
+        <span class="go"><span data-i18n="common.learn">Learn more</span> <span>→</span></span>
       </a>
     </div>
   </div>
@@ -117,22 +122,22 @@
   <div class="container two-col">
     <div class="photo media reveal">
       <img src="about-arambh.png" alt="Community members participating in a development initiative" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
-      <div class="caption">Building opportunities. Strengthening communities.</div>
+      <div class="caption" data-i18n="about.caption">Building opportunities. Strengthening communities.</div>
     </div>
     <div class="copy reveal">
-      <div class="eyebrow">About Arambh</div>
-      <h2 style="margin-top:16px">A Beginning with a Bigger Purpose.</h2>
-      <p>Arambh is a development-oriented organisation committed to contributing towards an educated, empowered, inclusive and sustainable society.</p>
-      <p>With a vision spanning multiple sectors, Arambh addresses developmental needs through meaningful initiatives, community participation and collaboration, bringing together education, agriculture, dairy, livelihoods and broader community development.</p>
+      <div class="eyebrow" data-i18n="about.eyebrow">About Arambh</div>
+      <h2 style="margin-top:16px" data-i18n="about.title">A Beginning with a Bigger Purpose.</h2>
+      <p data-i18n="about.p1">Arambh is a development-oriented organisation committed to contributing towards an educated, empowered, inclusive and sustainable society.</p>
+      <p data-i18n="about.p2">With a vision spanning multiple sectors, Arambh addresses developmental needs through meaningful initiatives, community participation and collaboration, bringing together education, agriculture, dairy, livelihoods and broader community development.</p>
       <div class="mv">
-        <div class="mv-card"><h3>Our Mission</h3><p>To create practical opportunities that help individuals and communities grow with dignity.</p></div>
-        <div class="mv-card"><h3>Our Vision</h3><p>An educated, empowered, inclusive and sustainable society.</p></div>
+        <div class="mv-card"><h3 data-i18n="about.mission.title">Our Mission</h3><p data-i18n="about.mission.text">To create practical opportunities that help individuals and communities grow with dignity.</p></div>
+        <div class="mv-card"><h3 data-i18n="about.vision.title">Our Vision</h3><p data-i18n="about.vision.text">An educated, empowered, inclusive and sustainable society.</p></div>
       </div>
       <div class="checks">
-        <div class="check">Inclusive opportunities</div>
-        <div class="check">Integrity and accountability</div>
-        <div class="check">Community empowerment</div>
-        <div class="check">Sustainable development</div>
+        <div class="check" data-i18n="about.check1">Inclusive opportunities</div>
+        <div class="check" data-i18n="about.check2">Integrity and accountability</div>
+        <div class="check" data-i18n="about.check3">Community empowerment</div>
+        <div class="check" data-i18n="about.check4">Sustainable development</div>
       </div>
     </div>
   </div>
@@ -142,9 +147,9 @@
 <section class="section soft" id="initiatives">
   <div class="container">
     <div class="intro reveal">
-      <div class="eyebrow">Our initiatives</div>
-      <h2>Ideas into Action.</h2>
-      <p>Arambh's initial focus is on three development verticals. Each will evolve through programmes shaped by community needs, practical opportunities and partnerships.</p>
+      <div class="eyebrow" data-i18n="init.eyebrow">Our initiatives</div>
+      <h2 data-i18n="init.title">Ideas into Action.</h2>
+      <p data-i18n="init.intro">Arambh's initial focus is on three development verticals. Each will evolve through programmes shaped by community needs, practical opportunities and partnerships.</p>
     </div>
     <div class="initiatives">
 
@@ -153,11 +158,11 @@
           <img src="education.png" alt="Children learning in a modern classroom" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
-          <div class="eyebrow">Initiative 01</div>
-          <h2>Arambh Education</h2>
-          <p>Education is a foundation for individual growth and societal progress. Arambh Education aims to contribute to learning and educational empowerment through school education, literacy, digital learning and skill development.</p>
-          <div class="tags"><span class="tag">School education</span><span class="tag">Literacy</span><span class="tag">Digital learning</span><span class="tag">Skill development</span></div>
-          <a class="btn dark" href="mailto:info@arambh.org?subject=Arambh%20Education%20Enquiry">Enquire About Education <span class="arrow">→</span></a>
+          <div class="eyebrow" data-i18n="edu.label">Initiative 01</div>
+          <h2 data-i18n="edu.title">Arambh Education</h2>
+          <p data-i18n="edu.text">Education is a foundation for individual growth and societal progress. Arambh Education aims to contribute to learning and educational empowerment through school education, literacy, digital learning and skill development.</p>
+          <div class="tags"><span class="tag" data-i18n="edu.tag1">School education</span><span class="tag" data-i18n="edu.tag2">Literacy</span><span class="tag" data-i18n="edu.tag3">Digital learning</span><span class="tag" data-i18n="edu.tag4">Skill development</span></div>
+          <a class="btn dark" href="mailto:info@arambh.org?subject=Arambh%20Education%20Enquiry"><span data-i18n="edu.btn">Enquire About Education</span> <span class="arrow">→</span></a>
         </div>
       </article>
 
@@ -166,11 +171,11 @@
           <img src="dairy.png" alt="Cattle at an Indian dairy farm" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
-          <div class="eyebrow">Initiative 02</div>
-          <h2>Arambh Dairy</h2>
-          <p>Arambh Dairy is envisioned as an integrated initiative covering dairy farming, milk production, processing and marketing, with close attention to animal welfare, quality and sustainable operations.</p>
-          <div class="tags"><span class="tag">Dairy farming</span><span class="tag">Milk production</span><span class="tag">Processing</span><span class="tag">Marketing</span><span class="tag">Animal welfare</span></div>
-          <a class="btn dark" href="mailto:info@arambh.org?subject=Arambh%20Dairy%20Enquiry">Enquire About Dairy <span class="arrow">→</span></a>
+          <div class="eyebrow" data-i18n="dairy.label">Initiative 02</div>
+          <h2 data-i18n="dairy.title">Arambh Dairy</h2>
+          <p data-i18n="dairy.text">Arambh Dairy is envisioned as an integrated initiative covering dairy farming, milk production, processing and marketing, with close attention to animal welfare, quality and sustainable operations.</p>
+          <div class="tags"><span class="tag" data-i18n="dairy.tag1">Dairy farming</span><span class="tag" data-i18n="dairy.tag2">Milk production</span><span class="tag" data-i18n="dairy.tag3">Processing</span><span class="tag" data-i18n="dairy.tag4">Marketing</span><span class="tag" data-i18n="dairy.tag5">Animal welfare</span></div>
+          <a class="btn dark" href="mailto:info@arambh.org?subject=Arambh%20Dairy%20Enquiry"><span data-i18n="dairy.btn">Enquire About Dairy</span> <span class="arrow">→</span></a>
         </div>
       </article>
 
@@ -179,11 +184,11 @@
           <img src="farming-rural.png" alt="Farmers working in an agricultural field" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()">
         </div>
         <div class="initiative-copy">
-          <div class="eyebrow">Initiative 03</div>
-          <h2>Farming &amp; Rural Development</h2>
-          <p>This initiative aims to strengthen agricultural livelihoods and build thriving rural communities through sustainable farming, farmer empowerment, water and soil conservation, rural livelihoods and local development.</p>
-          <div class="tags"><span class="tag">Agriculture</span><span class="tag">Farmer empowerment</span><span class="tag">Water &amp; soil conservation</span><span class="tag">Rural livelihoods</span></div>
-          <a class="btn dark" href="mailto:info@arambh.org?subject=Farming%20and%20Rural%20Development%20Enquiry">Enquire About This Initiative <span class="arrow">→</span></a>
+          <div class="eyebrow" data-i18n="farm.label">Initiative 03</div>
+          <h2 data-i18n="farm.title">Farming &amp; Rural Development</h2>
+          <p data-i18n="farm.text">This initiative aims to strengthen agricultural livelihoods and build thriving rural communities through sustainable farming, farmer empowerment, water and soil conservation, rural livelihoods and local development.</p>
+          <div class="tags"><span class="tag" data-i18n="farm.tag1">Agriculture</span><span class="tag" data-i18n="farm.tag2">Farmer empowerment</span><span class="tag" data-i18n="farm.tag3">Water &amp; soil conservation</span><span class="tag" data-i18n="farm.tag4">Rural livelihoods</span></div>
+          <a class="btn dark" href="mailto:info@arambh.org?subject=Farming%20and%20Rural%20Development%20Enquiry"><span data-i18n="farm.btn">Enquire About This Initiative</span> <span class="arrow">→</span></a>
         </div>
       </article>
 
@@ -195,15 +200,15 @@
 <section class="section navy" id="approach">
   <div class="container">
     <div class="intro reveal">
-      <div class="eyebrow">Our approach</div>
-      <h2>How We Work Towards Meaningful Change.</h2>
-      <p>We believe sustainable development begins with understanding, grows through collaboration and becomes meaningful through responsible action.</p>
+      <div class="eyebrow" data-i18n="appr.eyebrow">Our approach</div>
+      <h2 data-i18n="appr.title">How We Work Towards Meaningful Change.</h2>
+      <p data-i18n="appr.intro">We believe sustainable development begins with understanding, grows through collaboration and becomes meaningful through responsible action.</p>
     </div>
     <div class="steps">
-      <article class="step reveal"><div class="num">01 / UNDERSTAND</div><h3>Listen to Communities</h3><p>Understand local needs, opportunities and priorities before shaping programmes.</p></article>
-      <article class="step reveal"><div class="num">02 / DESIGN</div><h3>Develop Practical Solutions</h3><p>Plan relevant initiatives with clear objectives and a responsible approach.</p></article>
-      <article class="step reveal"><div class="num">03 / COLLABORATE</div><h3>Build Partnerships</h3><p>Bring together communities, institutions, professionals and partners.</p></article>
-      <article class="step reveal"><div class="num">04 / LEARN</div><h3>Measure and Improve</h3><p>Review progress, learn from implementation and strengthen future work.</p></article>
+      <article class="step reveal"><div class="num" data-i18n="step1.num">01 / UNDERSTAND</div><h3 data-i18n="step1.title">Listen to Communities</h3><p data-i18n="step1.text">Understand local needs, opportunities and priorities before shaping programmes.</p></article>
+      <article class="step reveal"><div class="num" data-i18n="step2.num">02 / DESIGN</div><h3 data-i18n="step2.title">Develop Practical Solutions</h3><p data-i18n="step2.text">Plan relevant initiatives with clear objectives and a responsible approach.</p></article>
+      <article class="step reveal"><div class="num" data-i18n="step3.num">03 / COLLABORATE</div><h3 data-i18n="step3.title">Build Partnerships</h3><p data-i18n="step3.text">Bring together communities, institutions, professionals and partners.</p></article>
+      <article class="step reveal"><div class="num" data-i18n="step4.num">04 / LEARN</div><h3 data-i18n="step4.title">Measure and Improve</h3><p data-i18n="step4.text">Review progress, learn from implementation and strengthen future work.</p></article>
     </div>
   </div>
 </section>
@@ -212,19 +217,19 @@
 <section class="section" id="vision">
   <div class="container">
     <div class="intro center reveal">
-      <div class="eyebrow">Our broader commitment</div>
-      <h2>A Wider Vision for Development.</h2>
-      <p>Alongside our initial initiatives, Arambh's wider areas of interest include the following sectors. Programmes will be developed progressively as priorities and capabilities evolve.</p>
+      <div class="eyebrow" data-i18n="vis.eyebrow">Our broader commitment</div>
+      <h2 data-i18n="vis.title">A Wider Vision for Development.</h2>
+      <p data-i18n="vis.intro">Alongside our initial initiatives, Arambh's wider areas of interest include the following sectors. Programmes will be developed progressively as priorities and capabilities evolve.</p>
     </div>
     <div class="sectors">
-      <article class="sector reveal"><div class="symbol">✚</div><h3>Health &amp; Family Welfare</h3><p>Health awareness, healthcare initiatives and family welfare.</p></article>
-      <article class="sector reveal"><div class="symbol">⌂</div><h3>Housing &amp; Basic Needs</h3><p>Housing, drinking water and essential community needs.</p></article>
-      <article class="sector reveal"><div class="symbol">⚖</div><h3>Social Justice</h3><p>Legal awareness, legal aid, civic issues and social inclusion.</p></article>
-      <article class="sector reveal"><div class="symbol">♀</div><h3>Women's Empowerment</h3><p>Women's development, participation and empowerment.</p></article>
-      <article class="sector reveal"><div class="symbol">✦</div><h3>Livelihoods &amp; Employment</h3><p>Skill development, labour welfare and employment opportunities.</p></article>
-      <article class="sector reveal"><div class="symbol">◉</div><h3>Water &amp; Natural Resources</h3><p>Water resources, conservation and responsible resource use.</p></article>
-      <article class="sector reveal"><div class="symbol">⚙</div><h3>Science &amp; Technology</h3><p>Science, technology, research and innovation.</p></article>
-      <article class="sector reveal"><div class="symbol">◎</div><h3>Research &amp; Poverty Alleviation</h3><p>Development research, knowledge initiatives and poverty alleviation.</p></article>
+      <article class="sector reveal"><div class="symbol">✚</div><h3 data-i18n="sec1.title">Health &amp; Family Welfare</h3><p data-i18n="sec1.text">Health awareness, healthcare initiatives and family welfare.</p></article>
+      <article class="sector reveal"><div class="symbol">⌂</div><h3 data-i18n="sec2.title">Housing &amp; Basic Needs</h3><p data-i18n="sec2.text">Housing, drinking water and essential community needs.</p></article>
+      <article class="sector reveal"><div class="symbol">⚖</div><h3 data-i18n="sec3.title">Social Justice</h3><p data-i18n="sec3.text">Legal awareness, legal aid, civic issues and social inclusion.</p></article>
+      <article class="sector reveal"><div class="symbol">♀</div><h3 data-i18n="sec4.title">Women's Empowerment</h3><p data-i18n="sec4.text">Women's development, participation and empowerment.</p></article>
+      <article class="sector reveal"><div class="symbol">✦</div><h3 data-i18n="sec5.title">Livelihoods &amp; Employment</h3><p data-i18n="sec5.text">Skill development, labour welfare and employment opportunities.</p></article>
+      <article class="sector reveal"><div class="symbol">◉</div><h3 data-i18n="sec6.title">Water &amp; Natural Resources</h3><p data-i18n="sec6.text">Water resources, conservation and responsible resource use.</p></article>
+      <article class="sector reveal"><div class="symbol">⚙</div><h3 data-i18n="sec7.title">Science &amp; Technology</h3><p data-i18n="sec7.text">Science, technology, research and innovation.</p></article>
+      <article class="sector reveal"><div class="symbol">◎</div><h3 data-i18n="sec8.title">Research &amp; Poverty Alleviation</h3><p data-i18n="sec8.text">Development research, knowledge initiatives and poverty alleviation.</p></article>
     </div>
   </div>
 </section>
@@ -234,11 +239,11 @@
   <div class="container">
     <div class="joinbox reveal">
       <div>
-        <div class="eyebrow">Get involved</div>
-        <h2>Be Part of the Beginning.</h2>
-        <p>Arambh welcomes conversations with individuals, institutions, government bodies, development organisations and potential partners who share a commitment to meaningful and sustainable development.</p>
+        <div class="eyebrow" data-i18n="join.eyebrow">Get involved</div>
+        <h2 data-i18n="join.title">Be Part of the Beginning.</h2>
+        <p data-i18n="join.text">Arambh welcomes conversations with individuals, institutions, government bodies, development organisations and potential partners who share a commitment to meaningful and sustainable development.</p>
       </div>
-      <a class="btn primary" href="#contact">Connect With Arambh <span class="arrow">→</span></a>
+      <a class="btn primary" href="#contact"><span data-i18n="join.btn">Connect With Arambh</span> <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -247,51 +252,51 @@
 <section class="section soft" id="contact">
   <div class="container contact-grid">
     <div class="contact-info reveal">
-      <div class="eyebrow">Contact</div>
-      <h2 style="margin-top:16px">Let's Start a Conversation.</h2>
-      <p>Whether you would like to partner with us, support an initiative or simply learn more, we would be glad to hear from you.</p>
+      <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+      <h2 style="margin-top:16px" data-i18n="contact.title">Let's Start a Conversation.</h2>
+      <p data-i18n="contact.text">Whether you would like to partner with us, support an initiative or simply learn more, we would be glad to hear from you.</p>
       <div class="info-list">
         <a class="info-item" href="mailto:info@arambh.org">
           <div class="symbol">✉</div>
-          <div><small>Email us</small><strong>info@arambh.org</strong></div>
+          <div><small data-i18n="contact.emailUs">Email us</small><strong>info@arambh.org</strong></div>
         </a>
         <div class="info-item">
           <div class="symbol">◎</div>
-          <div><small>We welcome</small><strong>Partnerships · Volunteering · Collaboration</strong></div>
+          <div><small data-i18n="contact.welcome">We welcome</small><strong data-i18n="contact.welcomeList">Partnerships · Volunteering · Collaboration</strong></div>
         </div>
       </div>
     </div>
 
     <form id="contactForm" class="reveal" novalidate>
       <div class="field">
-        <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+        <label for="name"><span data-i18n="form.name">Full name</span> <span class="req" aria-hidden="true">*</span></label>
         <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required>
       </div>
       <div class="field">
-        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <label for="email"><span data-i18n="form.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
         <input id="email" name="email" type="email" autocomplete="email" maxlength="320" required>
       </div>
       <div class="field">
-        <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+        <label for="phone"><span data-i18n="form.phone">Phone number</span> <span class="req" aria-hidden="true">*</span></label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" required>
       </div>
       <div class="field">
-        <label for="org">Organisation (optional)</label>
+        <label for="org" data-i18n="form.org">Organisation (optional)</label>
         <input id="org" name="org" type="text" autocomplete="organization" maxlength="200">
       </div>
       <div class="field full">
-        <label for="interest">I'm interested in</label>
+        <label for="interest" data-i18n="form.interest">I'm interested in</label>
         <select id="interest" name="interest">
-          <option>Partnership</option>
-          <option>Arambh Education</option>
-          <option>Arambh Dairy</option>
-          <option>Farming &amp; Rural Development</option>
-          <option>Volunteering</option>
-          <option>General enquiry</option>
+          <option value="Partnership" data-i18n="opt.partner">Partnership</option>
+          <option value="Arambh Education" data-i18n="opt.edu">Arambh Education</option>
+          <option value="Arambh Dairy" data-i18n="opt.dairy">Arambh Dairy</option>
+          <option value="Farming &amp; Rural Development" data-i18n="opt.farm">Farming &amp; Rural Development</option>
+          <option value="Volunteering" data-i18n="opt.volunteer">Volunteering</option>
+          <option value="General enquiry" data-i18n="opt.general">General enquiry</option>
         </select>
       </div>
       <div class="field full">
-        <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+        <label for="message"><span data-i18n="form.message">Message</span> <span class="req" aria-hidden="true">*</span></label>
         <textarea id="message" name="message" maxlength="5000" required></textarea>
       </div>
 
@@ -301,8 +306,8 @@
         <input id="contact_extra" name="contact_extra" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <p class="form-note" id="formNote" role="status" aria-live="polite">We'll get back to you as soon as possible.</p>
-      <button class="btn primary" type="submit"><span class="btn-label">Submit Form</span> <span class="arrow">→</span></button>
+      <p class="form-note" id="formNote" role="status" aria-live="polite" data-i18n="form.note">We'll get back to you as soon as possible.</p>
+      <button class="btn primary" type="submit"><span class="btn-label" data-i18n="form.submit">Submit Form</span> <span class="arrow">→</span></button>
     </form>
   </div>
 </section>
@@ -317,37 +322,38 @@
           <img src="arambhfooter.png" alt="Arambh logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
           <span class="fallback">ARAMBH</span>
         </a>
-        <p>Building Possibilities. Empowering Lives. Working towards an educated, empowered, inclusive and sustainable society.</p>
+        <p data-i18n="foot.text">Building Possibilities. Empowering Lives. Working towards an educated, empowered, inclusive and sustainable society.</p>
       </div>
       <div class="footcol">
-        <h3>Explore</h3>
-        <a href="#about">About Arambh</a>
-        <a href="#initiatives">Our Work</a>
-        <a href="#approach">Our Approach</a>
-        <a href="#vision">Wider Vision</a>
+        <h3 data-i18n="foot.explore">Explore</h3>
+        <a href="#about" data-i18n="foot.about">About Arambh</a>
+        <a href="#initiatives" data-i18n="nav.work">Our Work</a>
+        <a href="#approach" data-i18n="nav.approach">Our Approach</a>
+        <a href="#vision" data-i18n="nav.vision">Wider Vision</a>
       </div>
       <div class="footcol">
-        <h3>Initiatives</h3>
-        <a href="#education">Arambh Education</a>
-        <a href="#dairy">Arambh Dairy</a>
-        <a href="#farming">Farming &amp; Rural Development</a>
+        <h3 data-i18n="foot.initiatives">Initiatives</h3>
+        <a href="#education" data-i18n="edu.title">Arambh Education</a>
+        <a href="#dairy" data-i18n="dairy.title">Arambh Dairy</a>
+        <a href="#farming" data-i18n="farm.title">Farming &amp; Rural Development</a>
       </div>
       <div class="footcol">
-        <h3>Connect</h3>
+        <h3 data-i18n="foot.connect">Connect</h3>
         <a href="mailto:info@arambh.org">info@arambh.org</a>
-        <a href="#contact">Partnership Enquiries</a>
-        <a href="#contact">General Enquiries</a>
+        <a href="#contact" data-i18n="foot.partnerEnq">Partnership Enquiries</a>
+        <a href="#contact" data-i18n="foot.generalEnq">General Enquiries</a>
       </div>
     </div>
     <div class="bottom">
-      <span>© <span id="year"></span> Arambh. All rights reserved.</span>
-      <span>Building Possibilities. Empowering Lives.</span>
+      <span>© <span id="year"></span> <span data-i18n="foot.rights">Arambh. All rights reserved.</span></span>
+      <span data-i18n="foot.tagline">Building Possibilities. Empowering Lives.</span>
     </div>
   </div>
 </footer>
 
-<button class="totop" aria-label="Back to top">↑</button>
+<button class="totop" type="button" aria-label="Back to top">↑</button>
 
+<script src="translations.js"></script>
 <script>
 (function(){
   const header=document.querySelector('header');
@@ -355,11 +361,24 @@
   const nav=document.querySelector('.links');
   const totop=document.querySelector('.totop');
 
+  /* ---------- Language switch ---------- */
+  const T=window.ARAMBH_TRANSLATIONS||{};
+  const LANGS=['en','kn','hi'];
+  const i18nNodes=[...document.querySelectorAll('[data-i18n]')];
+  const EN={};
+  i18nNodes.forEach(n=>{EN[n.dataset.i18n]=n.innerHTML});   // English comes from this page
+  const langBtns=[...document.querySelectorAll('.lang button')];
+  let lang='en';
+
+  function t(key){
+    return (T[lang]&&T[lang][key])||(T.en&&T.en[key])||EN[key]||key;
+  }
+
   /* Mobile menu */
   function setMenu(open){
     nav.classList.toggle('open',open);
     toggle.setAttribute('aria-expanded',String(open));
-    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    toggle.setAttribute('aria-label',open?t('menu.close'):t('menu.open'));
     toggle.textContent=open?'×':'☰';
   }
   toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
@@ -399,7 +418,7 @@
     sections.forEach(s=>so.observe(s));
   }
 
-  /* Contact form -> Google Sheets */
+  /* ---------- Contact form -> Google Sheets ---------- */
   const SHEETS_URL='https://script.google.com/macros/s/AKfycbwsa3hoF9vzDs0AmXtHvmFecYXdnIFo-QCLsCafBcnCYR8NcNDZ2D34rnS7QKH2ZrNh/exec';
   const form=document.getElementById('contactForm');
   const note=document.getElementById('formNote');
@@ -448,6 +467,7 @@
   form.addEventListener('submit',async e=>{
     e.preventDefault();
 
+    // The interest value stays in English so the sheet is consistent
     const data={
       name:el.name.value.trim(),
       email:el.email.value.trim(),
@@ -469,9 +489,8 @@
       if(!ok&&!firstBad) firstBad=input;
     });
     if(firstBad){
-      setNote(firstBad===el.phone&&checks.filter(c=>!c[1]).length===1
-        ?'Please enter a valid phone number (10–15 digits).'
-        :'Please fill in the highlighted fields correctly.','#b42318');
+      const onlyPhone=firstBad===el.phone&&checks.filter(c=>!c[1]).length===1;
+      setNote(onlyPhone?t('msg.phone'):t('msg.fix'),'#b42318');
       firstBad.focus();
       return;
     }
@@ -479,25 +498,46 @@
     // Spam bot filled the hidden field: pretend it worked, save nothing
     if(el.trap.value){
       form.reset();
-      setNote('Thank you! Your form has been submitted. We will be in touch soon.','#2e7d32');
+      setNote(t('msg.thanks'),'#2e7d32');
       return;
     }
 
     btn.disabled=true;
-    btnLabel.textContent='Submitting…';
-    setNote('Please wait a moment while we submit your form…');
+    btnLabel.textContent=t('msg.submitting');
+    setNote(t('msg.sending'));
     try{
       await saveEnquiry(data);
       form.reset();
-      setNote('Thank you! Your form has been submitted. We will be in touch soon.','#2e7d32');
+      setNote(t('msg.thanks'),'#2e7d32');
     }catch(err){
       console.error(err);
-      setNote('Sorry, something went wrong. Please try again or write to info@arambh.org.','#b42318');
+      setNote(t('msg.error'),'#b42318');
     }finally{
       btn.disabled=false;
-      btnLabel.textContent='Submit Form';
+      btnLabel.textContent=t('form.submit');
     }
   });
+
+  /* ---------- Apply language ---------- */
+  function applyLang(next){
+    lang=LANGS.includes(next)?next:'en';
+    document.documentElement.lang=lang;
+    i18nNodes.forEach(n=>{
+      const key=n.dataset.i18n;
+      n.innerHTML=lang==='en'?EN[key]:((T[lang]&&T[lang][key])||EN[key]);
+    });
+    document.title=t('meta.title');
+    note.style.color='';
+    langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+    toggle.setAttribute('aria-label',nav.classList.contains('open')?t('menu.close'):t('menu.open'));
+    totop.setAttribute('aria-label',t('totop'));
+    try{localStorage.setItem('arambhLang',lang)}catch(e){}
+  }
+  langBtns.forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+  let saved='en';
+  try{saved=localStorage.getItem('arambhLang')||'en'}catch(e){}
+  if(saved!=='en') applyLang(saved);
 
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
