@@ -272,10 +272,14 @@
         <input id="email" name="email" type="email" autocomplete="email" required>
       </div>
       <div class="field">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+      </div>
+      <div class="field">
         <label for="org">Organisation (optional)</label>
         <input id="org" name="org" type="text" autocomplete="organization">
       </div>
-      <div class="field">
+      <div class="field full">
         <label for="interest">I'm interested in</label>
         <select id="interest" name="interest">
           <option>Partnership</option>
@@ -298,7 +302,7 @@
       </div>
 
       <p class="form-note" id="formNote">We'll get back to you as soon as possible.</p>
-      <button class="btn primary" type="submit">Send Message <span class="arrow">→</span></button>
+      <button class="btn primary" type="submit"><span class="btn-label">Submit Form</span> <span class="arrow">→</span></button>
     </form>
   </div>
 </section>
@@ -400,6 +404,13 @@
   const form=document.getElementById('contactForm');
   const note=document.getElementById('formNote');
   const btn=form.querySelector('button[type="submit"]');
+  const btnLabel=btn.querySelector('.btn-label');
+
+  function validPhone(v){
+    if(!/^[0-9+\-\s()]+$/.test(v)) return false;
+    const digits=v.replace(/\D/g,'');
+    return digits.length>=10&&digits.length<=15;
+  }
 
   async function saveEnquiry(data){
     const res=await fetch(SHEETS_URL,{method:'POST',body:new URLSearchParams(data)});
@@ -415,23 +426,31 @@
       note.style.color='#b42318';
       return;
     }
+    if(!validPhone(f.phone.value.trim())){
+      note.textContent='Please enter a valid phone number (10–15 digits).';
+      note.style.color='#b42318';
+      f.phone.focus();
+      return;
+    }
     if(f.website.value) return; // spam bot filled the hidden field
 
     const data={
       name:f.name.value.trim(),
       email:f.email.value.trim(),
+      phone:f.phone.value.trim(),
       organisation:f.org.value.trim(),
       interest:f.interest.value,
       message:f.message.value.trim()
     };
 
     btn.disabled=true;
+    btnLabel.textContent='Submitting…';
     note.style.color='';
-    note.textContent='Sending…';
+    note.textContent='Please wait a moment while we submit your form…';
     try{
       await saveEnquiry(data);
       form.reset();
-      note.textContent='Thank you! Your message has been received. We will be in touch soon.';
+      note.textContent='Thank you! Your form has been submitted. We will be in touch soon.';
       note.style.color='#2e7d32';
     }catch(err){
       console.error(err);
@@ -439,6 +458,7 @@
       note.style.color='#b42318';
     }finally{
       btn.disabled=false;
+      btnLabel.textContent='Submit Form';
     }
   });
 
