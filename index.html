@@ -12,10 +12,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="arambhlogo.png">
 
-<!-- Fonts: ADAM (headings, hosted locally + online backup) and Inter (body) -->
+<!-- Fonts: ADAM (headings, hosted locally via style.css) and Inter (body) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://db.onlinewebfonts.com/c/22e24c4af7557bc303a2ceae8f1336b5?family=ADAM.CG+PRO">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 
 <!-- Website styles -->
@@ -291,7 +290,14 @@
         <label for="message">Message</label>
         <textarea id="message" name="message" required></textarea>
       </div>
-      <p class="form-note" id="formNote">Sending opens your email app with your message ready to go.</p>
+
+      <!-- Spam trap: hidden from people, bots fill it in -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="form-note" id="formNote">We'll get back to you as soon as possible.</p>
       <button class="btn primary" type="submit">Send Message <span class="arrow">→</span></button>
     </form>
   </div>
@@ -389,10 +395,19 @@
     sections.forEach(s=>so.observe(s));
   }
 
-  /* Contact form -> pre-filled email */
+  /* Contact form -> Google Sheets */
+  const SHEETS_URL='https://script.google.com/macros/s/AKfycbwsa3hoF9vzDs0AmXtHvmFecYXdnIFo-QCLsCafBcnCYR8NcNDZ2D34rnS7QKH2ZrNh/exec';
   const form=document.getElementById('contactForm');
   const note=document.getElementById('formNote');
-  form.addEventListener('submit',e=>{
+  const btn=form.querySelector('button[type="submit"]');
+
+  async function saveEnquiry(data){
+    const res=await fetch(SHEETS_URL,{method:'POST',body:new URLSearchParams(data)});
+    const out=await res.json();
+    if(!out.ok) throw new Error(out.error||'Could not save');
+  }
+
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
     const f=form.elements;
     if(!f.name.value.trim()||!f.email.value.trim()||!f.message.value.trim()||!f.email.checkValidity()){
@@ -400,13 +415,31 @@
       note.style.color='#b42318';
       return;
     }
-    const subject='Arambh enquiry: '+f.interest.value;
-    const body='Name: '+f.name.value+'\nEmail: '+f.email.value+
-      (f.org.value?'\nOrganisation: '+f.org.value:'')+
-      '\nInterested in: '+f.interest.value+'\n\n'+f.message.value;
-    window.location.href='mailto:info@arambh.org?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    note.textContent='Your email app should now open. If it doesn\'t, write to info@arambh.org directly.';
+    if(f.website.value) return; // spam bot filled the hidden field
+
+    const data={
+      name:f.name.value.trim(),
+      email:f.email.value.trim(),
+      organisation:f.org.value.trim(),
+      interest:f.interest.value,
+      message:f.message.value.trim()
+    };
+
+    btn.disabled=true;
     note.style.color='';
+    note.textContent='Sending…';
+    try{
+      await saveEnquiry(data);
+      form.reset();
+      note.textContent='Thank you! Your message has been received. We will be in touch soon.';
+      note.style.color='#2e7d32';
+    }catch(err){
+      console.error(err);
+      note.textContent='Sorry, something went wrong. Please try again or write to info@arambh.org.';
+      note.style.color='#b42318';
+    }finally{
+      btn.disabled=false;
+    }
   });
 
   document.getElementById('year').textContent=new Date().getFullYear();
